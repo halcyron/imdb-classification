@@ -1,73 +1,189 @@
-#  IMDB Sentiment Analysis Pipeline  
+# IMDB Sentiment Analysis Pipeline
 
-This project is an **end-to-end machine learning pipeline** that predicts whether a movie review is **positive or negative**.  
-I used the **IMDB dataset (50k reviews)** and built everything from data preprocessing all the way to deployment with FastAPI and Docker.  
+An end-to-end machine learning pipeline for classifying IMDB movie reviews as positive or negative. The project covers the complete workflow, from text preprocessing and model training to experiment tracking, API deployment, containerization, and automated testing.
 
-It’s designed to show how machine learning, data engineering, and MLOps all come together in a single project.  
+Built using the IMDB dataset containing 50,000 movie reviews, this project demonstrates practical machine learning engineering and MLOps concepts.
 
----
+## Overview
 
-## 🚀 What I Built  
-- Cleaned and processed raw IMDB reviews (text cleaning, tokenization, TF-IDF).  
-- Trained multiple models (Logistic Regression, XGBoost) and compared them.  
-- Used **MLflow** to track experiments, metrics, and save models.  
-- Deployed the best model as a **FastAPI web service**, wrapped in **Docker**.  
-- Set up **GitHub Actions** to automatically test and build the project (CI/CD).  
+The pipeline transforms raw movie reviews into structured features, trains and evaluates classification models, tracks experiments, and serves predictions through a REST API.
 
----
+### Key Features
 
-## 🛠️ Tech Stack  
-**Python, Scikit-learn, XGBoost, MLflow, FastAPI, Docker, GitHub Actions**  
+- Text preprocessing, cleaning, tokenization, and TF-IDF feature extraction
+- Model training and comparison using Logistic Regression and XGBoost
+- Experiment tracking and model management with MLflow
+- REST API for sentiment predictions using FastAPI
+- Containerized deployment using Docker
+- Automated testing and build workflows with GitHub Actions
 
----
+## Technology Stack
 
-## 📂 Project Structure  
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| NLP | Text preprocessing, TF-IDF |
+| Machine Learning | Scikit-learn, XGBoost |
+| Experiment Tracking | MLflow |
+| API Development | FastAPI, Uvicorn |
+| Containerization | Docker |
+| CI/CD | GitHub Actions |
+| Testing | Pytest |
+
+## Project Architecture
+
+```text
+IMDB Dataset
+     |
+     v
+Text Preprocessing
+     |
+     v
+TF-IDF Feature Extraction
+     |
+     v
+Model Training & Evaluation
+     |
+     v
+MLflow Experiment Tracking
+     |
+     v
+Best Model
+     |
+     v
+FastAPI Prediction Service
+     |
+     v
+Docker Container
+     |
+     v
+Automated Testing & CI/CD
+```
+
+## Project Structure
+
+```text
 imdb-sentiment/
-│── src/ # preprocessing + training scripts
-│── app/ # FastAPI app for predictions
-│── models/ # saved models / MLflow artifacts
-│── tests/ # unit tests
-│── Dockerfile # container setup
-│── requirements.txt
-│── README.md
+├── src/
+│   └── preprocessing and training scripts
+├── app/
+│   └── FastAPI prediction service
+├── models/
+│   └── saved models and artifacts
+├── tests/
+│   └── unit tests
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
 
+## Getting Started
 
----
+### 1. Clone the Repository
 
-## ▶️ How to Run  
-
-**1. Clone the repo**  
 ```bash
 git clone https://github.com/yourusername/imdb-sentiment.git
 cd imdb-sentiment
 ```
-**2. Install dependencies**
 
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-
 ```
-**3. Train the model**
 
+### 4. Train the Models
+
+```bash
 python src/train.py
-
 ```
-**4. Start the FastAPI server**
 
+The training workflow preprocesses the reviews, generates TF-IDF features, trains the classification models, and evaluates their performance.
+
+### 5. Start the API
+
+```bash
 uvicorn app.main:app --reload
-
 ```
-5. Test a review
 
+The API will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI interactive documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Prediction Example
+
+Send a movie review to the prediction endpoint:
+
+```bash
 curl -X POST "http://127.0.0.1:8000/predict" \
-     -H "Content-Type: application/json" \
-     -d '{"review": "This movie was amazing!"}'
-
+  -H "Content-Type: application/json" \
+  -d '{"review": "This movie was amazing!"}'
 ```
 
----
+The service returns the predicted sentiment for the supplied review.
 
-📊 Results
+## Model Performance
 
-Logistic Regression → ~85% accuracy
+The reported model results are:
 
-XGBoost → ~89% accuracy
+| Model | Accuracy |
+|---|---:|
+| Logistic Regression | Approximately 85% |
+| XGBoost | Approximately 89% |
+
+These are the project's reported results. For reproducibility, document the evaluation split, preprocessing configuration, and exact metrics generated by the training pipeline.
+
+## MLOps Workflow
+
+MLflow is used to record model experiments, evaluation metrics, and model artifacts.
+
+The deployment workflow includes:
+
+- Model training and evaluation
+- Experiment tracking
+- API-based inference
+- Docker-based packaging
+- Automated testing and build checks through GitHub Actions
+
+## Future Improvements
+
+- Add precision, recall, F1-score, and confusion matrix reporting
+- Introduce model versioning and automated model validation
+- Add API input validation and structured error handling
+- Implement automated deployment
+- Monitor prediction latency and model performance
+
+## License
+
+Add a license file if you intend to make this project available for reuse.
+
+## Author
+
+Abhik Sharan
+
+GitHub: https://github.com/halcyron
